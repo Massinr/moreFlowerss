@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>For My Beloved</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black: #170a0d;
+    --black-soft: #241014;
+    --red: #a3162f;
+    --pink: #f0b8c8;
+    --gold: #c9a24b;
+    --gold-soft: #e4c983;
+    --white: #faf3ee;
+  }
+
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; margin:0; padding:0; }
+
+  html,body{
+    background:var(--black);
+    color:var(--white);
+    overflow:hidden;
+    height:100%;
+    width:100%;
+    font-family:'Cormorant Garamond', serif;
+  }
+
+  .hero{
+    position:relative;
+    width:100%;
+    height:100svh;
+    height:100dvh;
+    min-height:460px;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(163,22,47,0.18), transparent 55%),
+      linear-gradient(180deg, var(--black) 0%, var(--black-soft) 60%, #2c1116 100%);
+    overflow:hidden;
+  }
+
+  /* ---------------- bottom rose bed ---------------- */
+  .roses-layer{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:38%;
+    pointer-events:none;
+    z-index:1;
+  }
+
+  .rose{
+    position:absolute;
+    bottom:-6px;
+    transform-origin:bottom center;
+  }
+
+  .rose .stem{
+    position:absolute;
+    bottom:0; left:50%;
+    width:3px;
+    height:0%;
+    background:linear-gradient(180deg, #5e7a4d, #3c5230);
+    transform:translateX(-50%);
+    transform-origin:bottom center;
+    border-radius:2px;
+    animation:growStem 1.7s cubic-bezier(.2,.8,.2,1) forwards;
+    animation-delay:var(--d, 0s);
+  }
+
+  .rose .leaf{
+    position:absolute;
+    width:16px; height:9px;
+    background:linear-gradient(120deg,#557046,#33461f);
+    border-radius:0 100% 0 100%;
+    opacity:0;
+    animation:leafIn .8s ease forwards;
+    animation-delay:calc(var(--d, 0s) + 0.95s);
+  }
+
+  .rose .bloom-sway{
+    position:absolute;
+    left:50%; bottom:100%;
+    transform:translateX(-50%);
+    transform-origin:50% 100%;
+    animation:sway 4.8s ease-in-out infinite;
+    animation-delay:calc(var(--d, 0s) + 2.2s);
+  }
+
+  .rose .bloom{
+    position:relative;
+    width:0; height:0;
+    transform-origin:50% 100%;
+    opacity:0;
+    transform:scale(0.18);
+    animation:bloomIn 1.15s cubic-bezier(.3,1.4,.5,1) forwards;
+    animation-delay:calc(var(--d, 0s) + 1s);
+  }
+
+  .rose .bloom .petal{
+    position:absolute;
+    width:15px; height:22px;
+    left:-7.5px; top:-20px;
+    background:radial-gradient(circle at 35% 30%, var(--pc-light,#d94a63), var(--pc,#8f1428) 75%);
+    border-radius:0 100% 0 100%;
+    box-shadow: inset 0 0 6px rgba(0,0,0,0.25);
+  }
+  .rose .bloom .petal:nth-child(1){ transform:rotate(8deg) scale(1); z-index:7; }
+  .rose .bloom .petal:nth-child(2){ transform:rotate(68deg) scale(0.96); z-index:6; }
+  .rose .bloom .petal:nth-child(3){ transform:rotate(128deg) scale(0.96); z-index:6; }
+  .rose .bloom .petal:nth-child(4){ transform:rotate(188deg) scale(0.92); z-index:5; }
+  .rose .bloom .petal:nth-child(5){ transform:rotate(248deg) scale(0.92); z-index:5; }
+  .rose .bloom .petal:nth-child(6){ transform:rotate(308deg) scale(0.9); z-index:5; }
+  .rose .bloom .petal:nth-child(7){ transform:rotate(38deg) scale(0.5); z-index:8; opacity:0.95; }
+
+  @keyframes growStem{ from{ height:0%; } to{ height:100%; } }
+  @keyframes leafIn{ from{ opacity:0; transform:translateY(6px) scale(0.6);} to{ opacity:1; transform:translateY(0) scale(1);} }
+  @keyframes bloomIn{ 0%{ opacity:0; transform:scale(0.18) rotate(-10deg);} 62%{opacity:1;} 100%{ opacity:1; transform:scale(1) rotate(0deg);} }
+  @keyframes sway{ 0%,100%{ transform:translateX(-50%) rotate(0deg); } 50%{ transform:translateX(-50%) rotate(3deg); } }
+
+  /* ---------------- center flower + message ---------------- */
+  .center-content{
+    position:absolute;
+    left:0; right:0; top:0;
+    bottom:38%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(18px,3.4vh,34px);
+    padding:0 7vw;
+    text-align:center;
+    z-index:2;
+  }
+
+  .center-flower{
+    position:relative;
+    width:1px; height:1px;
+  }
+
+  .center-flower .petal-wrap{
+    position:absolute;
+    left:0; top:0;
+    width:0; height:0;
+  }
+
+  .center-flower .petal{
+    position:absolute;
+    width:clamp(26px,6vw,40px);
+    height:clamp(38px,8.6vw,58px);
+    left:calc(-1 * clamp(13px,3vw,20px));
+    top:calc(-1 * clamp(34px,7.8vw,52px));
+    border-radius:0 100% 0 100%;
+    transform-origin:50% 92%;
+    opacity:0;
+    transform:scale(0.15) translateY(10px);
+    animation:unfurl 1s cubic-bezier(.24,1.2,.4,1) forwards;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.22);
+  }
+
+  .center-flower .stamen{
+    position:absolute;
+    left:50%; top:50%;
+    width:clamp(10px,2.2vw,16px);
+    height:clamp(10px,2.2vw,16px);
+    transform:translate(-50%,-50%) scale(0);
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff3d0, var(--gold) 70%);
+    box-shadow:0 0 18px rgba(201,162,75,0.7);
+    animation:stamenPop .7s cubic-bezier(.3,1.6,.4,1) forwards;
+    animation-delay:1.3s;
+    z-index:20;
+  }
+
+  @keyframes unfurl{
+    0%{ opacity:0; transform:scale(0.15) translateY(10px); }
+    55%{ opacity:1; }
+    100%{ opacity:1; transform:scale(1) translateY(0); }
+  }
+  @keyframes stamenPop{
+    0%{ transform:translate(-50%,-50%) scale(0); }
+    70%{ transform:translate(-50%,-50%) scale(1.25); }
+    100%{ transform:translate(-50%,-50%) scale(1); }
+  }
+
+  .center-flower .glow{
+    position:absolute;
+    left:50%; top:50%;
+    width:clamp(160px,34vw,340px);
+    height:clamp(160px,34vw,340px);
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(240,184,200,0.28), transparent 70%);
+    opacity:0;
+    animation:glowIn 2s ease forwards;
+    animation-delay:1.3s;
+    z-index:1;
+  }
+  @keyframes glowIn{ to{ opacity:1; } }
+
+  .message{
+    position:relative;
+    width:100%;
+    max-width:640px;
+    height:clamp(90px,20vh,150px);
+  }
+
+  .message .line{
+    position:absolute;
+    left:0; right:0; top:50%;
+    transform:translateY(-50%) scale(0.96);
+    opacity:0;
+    transition:opacity 1s ease, transform 1s ease;
+    font-family:'Parisienne', cursive;
+    font-size:clamp(30px,6.4vw,54px);
+    line-height:1.25;
+    color:var(--pink);
+    text-shadow:0 0 24px rgba(240,184,200,0.35);
+  }
+
+  .message .line.line-b{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:clamp(26px,5.6vw,46px);
+    color:var(--gold-soft);
+    text-shadow:0 0 20px rgba(201,162,75,0.3);
+  }
+
+  .message .line.active{
+    opacity:1;
+    transform:translateY(-50%) scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero" id="hero">
+  <div class="roses-layer" id="roses"></div>
+
+  <div class="center-content">
+    <div class="center-flower" id="centerFlower">
+      <div class="glow"></div>
+    </div>
+    <div class="message">
+      <p class="line line-a">I love you so much, my beloved</p>
+      <p class="line line-b">Kanbghik bezaaf a hub 9albi</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var isMobile = window.innerWidth < 700;
+
+  /* ================= BOTTOM ROSE BED ================= */
+  var rosesLayer = document.getElementById('roses');
+  var roseConfigs = isMobile
+    ? [
+        {left:'8%',  h:0.62, scale:0.85, delay:0.0,  color:'#8f1428', light:'#d94a63'},
+        {left:'32%', h:0.9,  scale:1.05, delay:0.28, color:'#a3162f', light:'#e0596f'},
+        {left:'58%', h:0.7,  scale:0.9,  delay:0.55, color:'#6e0f21', light:'#c23a52'},
+        {left:'82%', h:0.98, scale:1.0,  delay:0.15, color:'#8f1428', light:'#d94a63'}
+      ]
+    : [
+        {left:'6%',  h:0.55, scale:0.8,  delay:0.0,  color:'#8f1428', light:'#d94a63'},
+        {left:'18%', h:0.85, scale:1.0,  delay:0.35, color:'#a3162f', light:'#e0596f'},
+        {left:'32%', h:0.65, scale:0.85, delay:0.15, color:'#6e0f21', light:'#c23a52'},
+        {left:'50%', h:1.0,  scale:1.15, delay:0.5,  color:'#a3162f', light:'#f0b8c8'},
+        {left:'68%', h:0.7,  scale:0.9,  delay:0.2,  color:'#8f1428', light:'#d94a63'},
+        {left:'82%', h:0.9,  scale:1.05, delay:0.4,  color:'#6e0f21', light:'#c23a52'},
+        {left:'93%', h:0.6,  scale:0.8,  delay:0.08, color:'#a3162f', light:'#e0596f'}
+      ];
+
+  roseConfigs.forEach(function(cfg){
+    var rose = document.createElement('div');
+    rose.className = 'rose';
+    rose.style.left = cfg.left;
+    rose.style.height = (cfg.h*100) + '%';
+    rose.style.width = '2px';
+    rose.style.setProperty('--d', cfg.delay + 's');
+    rose.style.transform = 'scale(' + cfg.scale + ')';
+
+    var stem = document.createElement('div');
+    stem.className = 'stem';
+    stem.style.setProperty('--d', cfg.delay + 's');
+    rose.appendChild(stem);
+
+    var leaf1 = document.createElement('div');
+    leaf1.className = 'leaf';
+    leaf1.style.setProperty('--d', cfg.delay + 's');
+    leaf1.style.left = '2px';
+    leaf1.style.bottom = '38%';
+    leaf1.style.transform = 'rotate(-25deg)';
+    rose.appendChild(leaf1);
+
+    var leaf2 = document.createElement('div');
+    leaf2.className = 'leaf';
+    leaf2.style.setProperty('--d', (cfg.delay+0.15) + 's');
+    leaf2.style.right = '2px';
+    leaf2.style.left = 'auto';
+    leaf2.style.bottom = '55%';
+    leaf2.style.transform = 'rotate(25deg) scaleX(-1)';
+    rose.appendChild(leaf2);
+
+    var sway = document.createElement('div');
+    sway.className = 'bloom-sway';
+    sway.style.setProperty('--d', cfg.delay + 's');
+
+    var bloom = document.createElement('div');
+    bloom.className = 'bloom';
+    bloom.style.setProperty('--d', cfg.delay + 's');
+    bloom.style.setProperty('--pc', cfg.color);
+    bloom.style.setProperty('--pc-light', cfg.light);
+    for(var i=0;i<7;i++){
+      var p = document.createElement('div');
+      p.className = 'petal';
+      bloom.appendChild(p);
+    }
+    sway.appendChild(bloom);
+    rose.appendChild(sway);
+
+    rosesLayer.appendChild(rose);
+  });
+
+  /* ================= CENTER FLOWER (the flower that forms) ================= */
+  var centerFlower = document.getElementById('centerFlower');
+  var petalCount = 10;
+  var petalColor = {pc:'#a3162f', light:'#e0596f'};
+
+  for(var k=0;k<petalCount;k++){
+    var wrap = document.createElement('div');
+    wrap.className = 'petal-wrap';
+    var angle = (360 / petalCount) * k + (k % 2 === 0 ? 0 : 6);
+    wrap.style.transform = 'rotate(' + angle + 'deg)';
+
+    var petal = document.createElement('div');
+    petal.className = 'petal';
+    petal.style.background = 'radial-gradient(circle at 35% 28%, ' + petalColor.light + ', ' + petalColor.pc + ' 78%)';
+    petal.style.animationDelay = (0.15 + k * 0.09) + 's';
+    wrap.appendChild(petal);
+    centerFlower.appendChild(wrap);
+  }
+
+  var stamen = document.createElement('div');
+  stamen.className = 'stamen';
+  centerFlower.appendChild(stamen);
+
+  /* ================= MESSAGE CROSSFADE ================= */
+  var lineA = document.querySelector('.line-a');
+  var lineB = document.querySelector('.line-b');
+  var showingA = true;
+  var HOLD_MS = 3600;
+  var FIRST_REVEAL_DELAY = 700;
+  var FIRST_SWAP_DELAY = 3600;
+
+  function swap(){
+    if(showingA){
+      lineA.classList.remove('active');
+      lineB.classList.add('active');
+    } else {
+      lineB.classList.remove('active');
+      lineA.classList.add('active');
+    }
+    showingA = !showingA;
+  }
+
+  setTimeout(function(){
+    lineA.classList.add('active');
+    setTimeout(function(){
+      swap();
+      setInterval(swap, HOLD_MS);
+    }, FIRST_SWAP_DELAY);
+  }, FIRST_REVEAL_DELAY);
+
+})();
+</script>
+</body>
+</html>
